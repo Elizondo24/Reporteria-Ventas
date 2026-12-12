@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de ventas por producto</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #333;
+            margin: 25px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #24476b;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #24476b;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .fecha {
+            color: #666;
+        }
+
+        h2 {
+            background: #e8eef4;
+            color: #24476b;
+            padding: 8px;
+            margin-top: 22px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 7px;
+            text-align: left;
+        }
+
+        th {
+            background: #24476b;
+            color: white;
+        }
+
+        td.numero {
+            text-align: right;
+        }
+
+        .alta {
+            color: #16733b;
+            font-weight: bold;
+        }
+
+        .baja {
+            color: #a05b16;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">ADVANCE BUSINESS</div>
+        <h1>Reporte de ventas por producto</h1>
+        <div class="fecha">
+            Fecha de generación: {{fechaGeneracion}}
+        </div>
+        <div>
+            Período: {{fechaInicio}} al {{fechaFin}}
+        </div>
+    </header>
+
+    {{#each categorias}}
+        <h2>{{nombre}}</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad vendida</th>
+                    <th>Total de ventas</th>
+                    <th>Precio promedio</th>
+                    <th>Clasificación</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{#each productos}}
+                    <tr>
+                        <td>{{Producto}}</td>
+                        <td class="numero">{{CantidadTotalVendida}}</td>
+                        <td class="numero">{{MontoTotalVentas}}</td>
+                        <td class="numero">{{PrecioPromedioUnidad}}</td>
+                        <td class="{{clase}}">
+                            {{Clasificacion}}
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    {{/each}}
+
+</body>
+</html>
